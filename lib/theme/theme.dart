@@ -3,14 +3,12 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
 
-  ///  CORES BASE
   static const primary = Color(0xFF6366F1);
   static const accent = Color(0xFF22D3EE);
   static const background = Color(0xFF020617);
   static const surface = Color(0xFF0F172A);
   static const glass = Color(0xFF1E293B);
 
-  ///  DARK THEME 
   static ThemeData darkTheme = ThemeData(
 
     useMaterial3: true,
@@ -24,13 +22,11 @@ class AppTheme {
       surface: surface,
     ),
 
-    ///  TIPOGRAFIA 
     textTheme: GoogleFonts.spaceGroteskTextTheme().apply(
       bodyColor: Colors.white,
       displayColor: Colors.white,
     ),
 
-    ///  CARDS GLASS STYLE
     cardTheme: CardThemeData(
       elevation: 10,
       color: glass.withOpacity(0.65),
@@ -40,7 +36,6 @@ class AppTheme {
       ),
     ),
 
-    ///  BOTÕES MODERNOS
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
@@ -54,7 +49,6 @@ class AppTheme {
       ),
     ),
 
-    ///  INPUTS MODERNOS
     inputDecorationTheme: InputDecorationTheme(
 
       filled: true,
@@ -74,7 +68,6 @@ class AppTheme {
       hintStyle: const TextStyle(color: Colors.white38),
     ),
 
-    ///  APPBAR FUTURISTA
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.transparent,
       elevation: 0,
@@ -86,7 +79,6 @@ class AppTheme {
       ),
     ),
 
-    ///  BOTTOM NAV MODERNO
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
       backgroundColor: surface,
       selectedItemColor: accent,
@@ -96,7 +88,6 @@ class AppTheme {
     ),
   );
 
-  ///  GRADIENTE TECNOLÓGICO GLOBAL
   static LinearGradient mainGradient = const LinearGradient(
     colors: [
       Color(0xFF6366F1),

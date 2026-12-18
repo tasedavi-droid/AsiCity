@@ -5,7 +5,6 @@ class ReportService {
 
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  /// STREAM REPORTS
   Stream<List<ReportModel>> getReports() {
     return _db.collection("reports").snapshots().map((snapshot) {
 
@@ -13,7 +12,6 @@ class ReportService {
           .map((doc) => ReportModel.fromFirestore(doc))
           .toList();
 
-      /// ordenação segura
       list.sort(
         (a, b) => b.createdAt.compareTo(a.createdAt),
       );
@@ -22,12 +20,10 @@ class ReportService {
     });
   }
 
-  /// CREATE REPORT
   Future<void> createReport(ReportModel report) async {
     await _db.collection("reports").add(report.toMap());
   }
 
-  /// LIKE ÚNICO
   Future<void> addInteraction({
     required String reportId,
     required String userId,
@@ -53,7 +49,6 @@ class ReportService {
     });
   }
 
-  /// EDITAR
   Future<void> editReport(
       String reportId,
       String description,
@@ -67,7 +62,6 @@ class ReportService {
     });
   }
 
-  /// DELETE
   Future<void> deleteReport(String reportId) async {
     await _db.collection("reports").doc(reportId).delete();
   }

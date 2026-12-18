@@ -29,7 +29,6 @@ class ReportCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            /// USERNAME
             Text(
               report.userName,
               style: const TextStyle(
@@ -40,7 +39,6 @@ class ReportCard extends StatelessWidget {
 
             const SizedBox(height: 6),
 
-            /// CATEGORIA
             Container(
               padding: const EdgeInsets.symmetric(
                   horizontal: 10,
@@ -60,7 +58,6 @@ class ReportCard extends StatelessWidget {
 
             const Divider(height: 20),
 
-            /// DESCRIÇÃO
             Text(
               report.description,
               style: const TextStyle(fontSize: 15),
@@ -68,11 +65,9 @@ class ReportCard extends StatelessWidget {
 
             const SizedBox(height: 10),
 
-          /// AÇÕES
             Row(
               children: [
 
-                /// LIKE ÚNICO
                 IconButton(
                   icon: const Icon(Icons.thumb_up),
                   onPressed: user == null
@@ -90,7 +85,6 @@ class ReportCard extends StatelessWidget {
 
                 const SizedBox(width: 10),
 
-                /// COMMENTS
                 IconButton(
                   icon: const Icon(Icons.comment),
                   onPressed: onOpenComments,
@@ -100,7 +94,6 @@ class ReportCard extends StatelessWidget {
 
                 const Spacer(),
 
-                /// EDITAR / DELETAR
                 if (isOwner)
                   PopupMenuButton<String>(
                     onSelected: (value) async {
@@ -160,4 +153,3 @@ class ReportCard extends StatelessWidget {
     );
   }
 }
-

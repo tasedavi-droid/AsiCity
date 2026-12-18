@@ -22,7 +22,6 @@ class ReportModel {
     this.commentsCount = 0,
   });
 
-  /// FIRESTORE -> MODEL
   factory ReportModel.fromFirestore(DocumentSnapshot doc) {
 
     final data = doc.data() as Map<String, dynamic>? ?? {};
@@ -39,7 +38,6 @@ class ReportModel {
     );
   }
 
-  /// MODEL -> FIRESTORE
   Map<String, dynamic> toMap() {
     return {
       "category": category,

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 
-
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -22,7 +21,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
 
-      ///  LOGIN 
       await AuthService().login(
         emailController.text.trim(),
         passwordController.text.trim(),
@@ -58,7 +56,6 @@ class _LoginScreenState extends State<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
 
-              ///  ÍCONE ASICITY
               const Icon(
                 Icons.location_city,
                 size: 90,

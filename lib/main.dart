@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-// Firebase
 import 'firebase_options.dart';
 
-// Screens
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/profile_screen.dart';
@@ -17,11 +15,8 @@ import 'screens/create_username_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/main_navigation.dart';
 
-// Services
 import 'services/auth_service.dart';
 
-
-// Theme
 import 'theme/theme.dart';
 
 void main() async {
@@ -31,9 +26,6 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-
-
-  
   runApp(const AsiCityApp());
 }
 
@@ -70,7 +62,7 @@ class AuthWrapper extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return StreamBuilder<User?>(
-      stream: AuthService().authStateChanges, 
+      stream: AuthService().authStateChanges,
       builder: (context, snapshot) {
 
         if (snapshot.connectionState ==

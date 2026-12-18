@@ -17,19 +17,16 @@ class AuthGuard extends StatelessWidget {
       stream: AuthService().authStateChanges,
       builder: (context, snapshot) {
 
-        /// loading
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
         }
 
-        /// não logado
         if (!snapshot.hasData) {
           return const LoginScreen();
         }
 
-        /// logado
         return child;
       },
     );

@@ -6,14 +6,11 @@ class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
-  /// USER ATUAL
   User? get currentUser => _auth.currentUser;
 
-  /// STREAM LOGIN
   Stream<User?> get authStateChanges =>
       _auth.authStateChanges();
 
-  /// ✅ LOGIN 
   Future<User?> login(String email, String password) async {
 
     final cred =
@@ -25,7 +22,6 @@ class AuthService {
     return cred.user;
   }
 
-  /// REGISTER
   Future<User?> register(
     String email,
     String password,
@@ -47,12 +43,10 @@ class AuthService {
     return cred.user;
   }
 
-  /// LOGOUT
   Future<void> logout() async {
     await _auth.signOut();
   }
 
-  /// PEGAR USERNAME
   Future<String?> getUsername(String uid) async {
 
     final doc =
@@ -66,7 +60,6 @@ class AuthService {
     return data["username"];
   }
 
-  /// ATUALIZAR USERNAME
   Future<void> updateUsername(String username) async {
 
     final user = currentUser;

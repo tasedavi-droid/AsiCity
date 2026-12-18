@@ -56,7 +56,6 @@ class _CreateReportScreenState
 
       if (!mounted) return;
 
-
       Navigator.pushNamedAndRemoveUntil(
         context,
         '/main_nav',
@@ -67,10 +66,8 @@ class _CreateReportScreenState
       debugPrint(e.toString());
     }
 
-  
-  
     setState(() => loading = false);
-  
+
   }
 
   @override

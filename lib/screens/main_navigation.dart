@@ -18,16 +18,12 @@ class _MainNavigationState extends State<MainNavigation> {
 
   final List<Widget> screens = const [
 
-    ///  Feed Reports
     ReportListScreen(),
 
-    ///  Criar Report
     CreateReportScreen(),
 
-    ///  Comunidade
     CommunityChatScreen(),
 
-    ///  Perfil
     ProfileScreen(),
   ];
 
